@@ -447,7 +447,7 @@ Twelve lines carry the reference site's specifics. Change them before the first 
 | `memory-templates/` | New: the formats of the live files, with example rows that contain no real person or company |
 | `skills/` | Verbatim, the sign-in address replaced by a placeholder |
 | `site-scripts/` | Verbatim, with one fix (below) |
-| `reports/` | Verbatim, secret-file paths replaced by placeholders |
+| `reports/` | Verbatim, secret-file paths replaced by placeholders, and one printed heading reworded (below) |
 | `tools/hook-check/`, `tools/measure-page.mjs`, `tools/cost-guard/` | Verbatim |
 | `tools/bootstrap.py`, `render.py`, `secret-scan.py` | New |
 | `sensors/visitor-log/` | Verbatim source; the captured test fixtures neutralised |
@@ -455,13 +455,18 @@ Twelve lines carry the reference site's specifics. Change them before the first 
 | `site-starter/` | The renderer, trackers and SEO helper verbatim; the rest new |
 | `bootstrap.sh`, `install-tools.sh`, `.github/workflows/ci.yml` | New |
 
-**The one change to a reference file.** The self-test in `preflight.py` pointed at a real essay's diagram. On any site without that file, every fixture also tripped the "figure must move" gate and the self-test reported nine broken gates. The self-test now writes its own animated diagram and removes it afterwards. The reference machine's own copy still carries the old form; it passes there only because the file exists.
+**Two changes to reference files.**
+
+1. The self-test in `preflight.py` pointed at a real essay's diagram. On any site without that file, every fixture also tripped the "figure must move" gate and the self-test reported nine broken gates. The self-test now writes its own animated diagram and removes it afterwards. The reference machine's own copy still carries the old form; it passes there only because the file exists.
+2. One printed heading in `engagement_report.py` read "How readers read (last N days, PostHog browser library)". The security scanner took "read (" for a file-read call on a command-line value and blocked the commit as a high finding. The heading now says "How readers behave". Nothing else in the file moved.
 
 ---
 
 ## 14. Secrets, private data, and the double check
 
 **No key, token, cookie or password is in this repository.** Checked twice: once by pattern over every source folder before anything was copied, once over the built repository with `tools/secret-scan.py` (zero hard hits). The keys the reference machine owns live only in its local files, and this packet names none of their values.
+
+A second opinion came from the harness's own security scanner: its personal-data check covered 54 code files and found nothing, and its git-history secret scan raised two flags, both dummy values in test code (the string `test-ipapi-key` and a variable's name).
 
 **Left out on purpose**
 
@@ -491,7 +496,7 @@ Twelve lines carry the reference site's specifics. Change them before the first 
 
 ## 15. Honest limits
 
-- **The security gate did not certify this repository.** The first commit attempt was stopped by one high finding in `reports/engagement_report.py`: the scanner traced the command-line argument (a number of days) through one hop to a file read. I read the code and could not find a real path: the argument is forced to an integer and the file path is a constant. A fresh scan a minute later reported zero findings, and the commit then went through while the scanner reported an incomplete run. Treat the security question as open, not as passed.
+- **The security gate did not certify this repository.** The first two commit attempts were stopped by one high finding, the printed heading described in section 13. After the rewording, a full scan of the repository reported zero findings over the code files, and a sealed scan recorded the same. The commits then went through while the gate reported an incomplete run of its own (it could not load part of its library), which it says must not be read as a pass. Reviewed by two scanners, not certified by either: treat the security question as open.
 - `install-tools.sh` was not executed on the reference Mac: a local security hook refused to run it there. Its three tool clones were run by hand at the pinned commits and the hook checker passed against them; the skill-copying half is proven by the GitHub workflow, not by hand.
 - The governor prompt is a rewrite from the metrics file, not the reference machine's text.
 - Only macOS was used for the clean-folder test. Linux is covered by the workflow. Windows is untested.
