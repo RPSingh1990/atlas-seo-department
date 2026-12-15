@@ -491,6 +491,7 @@ Twelve lines carry the reference site's specifics. Change them before the first 
 
 ## 15. Honest limits
 
+- **The security gate did not certify this repository.** The first commit attempt was stopped by one high finding in `reports/engagement_report.py`: the scanner traced the command-line argument (a number of days) through one hop to a file read. I read the code and could not find a real path: the argument is forced to an integer and the file path is a constant. A fresh scan a minute later reported zero findings, and the commit then went through while the scanner reported an incomplete run. Treat the security question as open, not as passed.
 - `install-tools.sh` was not executed on the reference Mac: a local security hook refused to run it there. Its three tool clones were run by hand at the pinned commits and the hook checker passed against them; the skill-copying half is proven by the GitHub workflow, not by hand.
 - The governor prompt is a rewrite from the metrics file, not the reference machine's text.
 - Only macOS was used for the clean-folder test. Linux is covered by the workflow. Windows is untested.

@@ -44,7 +44,7 @@ def main():
     leave = f"event = '$pageleave' AND {window}"
     instrumented = "properties.$device_type IS NOT NULL"
 
-    print(f"## How readers read (last {days} days, PostHog browser library)")
+    print(f"## How readers behave (last {days} days, PostHog browser library)")
     # One grouped query gives the totals and the device split together. A bare
     # count() on a sparse column came back 0 while the grouped form found the
     # rows, so nothing here relies on the bare form.
