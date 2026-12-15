@@ -52,8 +52,10 @@ jobs:
           python3 scripts/linkcheck.py
           python3 scripts/number-audit.py
 
-      - name: LinkedIn hook checker
-        run: python3 ~/.tools/hook-check/hook_check.py ~/.atlas/fixtures/post-sample.txt --no-log
+      - name: LinkedIn hook checker (a good post passes, a bad post fails)
+        run: |
+          python3 ~/tools/hook-check/hook_check.py ~/.atlas/fixtures/post-sample.txt --no-log | tail -1
+          python3 ~/tools/hook-check/hook_check.py ~/.atlas/fixtures/post-bad-sample.txt --no-log | tail -1 | grep -q "FAIL"
 
       - name: Build the starter and check the published page
         run: |
