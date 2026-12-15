@@ -1,0 +1,3 @@
+display_name: GSC Request Indexing + Metrics
+short_description: Request Google indexing and pull live Search Console metrics for {{SITE_HOST}}
+default_prompt: Request indexing for {{SITE_URL}}/writing/context-graphs-vs-knowledge-graphs and pull the latest 28-day Search Console metrics

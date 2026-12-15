@@ -1,0 +1,24 @@
+name = "site-visitor-log"
+main = "worker.js"
+compatibility_date = "2026-09-18"
+# Not on a custom route: the site calls it at its workers.dev address. Keeping it off
+# {{SITE_HOST}} means the static site's deploy is untouched.
+workers_dev = true
+
+# Daily retention sweep (rows older than 183 days are deleted).
+[triggers]
+crons = ["17 3 * * *"]
+
+[vars]
+SITE_ORIGIN = "{{SITE_URL}}"
+
+# Created 2026-11-29: npx wrangler d1 create site-visitor-log
+[[d1_databases]]
+binding = "DB"
+database_name = "site-visitor-log"
+database_id = "<your-database-id>"
+
+# Secrets (never in this file):
+#   wrangler secret put VISITOR_HASH_KEY   - any long random string; hashes visitor IPs
+#   wrangler secret put IPAPI_KEY          - free ipapi.is API key
+#   wrangler secret put REPORT_TOKEN       - token the daily brief sends to read the summary

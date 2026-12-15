@@ -1,0 +1,11 @@
+# The department folder is local-only on the reference machine (PLAYBOOK: "seo/ is
+# gitignored and stays local-only"). bootstrap.sh also adds it to .git/info/exclude.
+/seo/
+
+# Build output and caches
+node_modules/
+out/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store

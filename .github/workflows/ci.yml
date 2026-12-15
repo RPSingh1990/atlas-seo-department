@@ -1,0 +1,63 @@
+name: proof
+
+# A clean machine runs the whole setup path on every push: bootstrap, secret scan,
+# gate self-tests, hook checker, starter build, published-page check. If this
+# workflow is green, "set Atlas up from scratch" still works. No secrets are used.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions: contents: read
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Bootstrap with the example values
+        run: |
+          cp config/atlas.example.env config/atlas.env
+          python3 tools/bootstrap.py
+
+      - name: No secrets and no unfilled tokens (template and running copy)
+        run: |
+          python3 tools/secret-scan.py .
+          python3 tools/secret-scan.py ~/.atlas
+          python3 tools/render.py check ~/.atlas
+
+      - name: Visitor log tests
+        run: |
+          cd ~/.atlas/sensors/visitor-log
+          node --test test/e2e.test.mjs test/worker.test.mjs
+
+      - name: Install the pinned tools and skills
+        run: bash install-tools.sh
+
+      - name: Deterministic gates on the starter site
+        run: |
+          cd ~/.atlas/site-starter
+          python3 scripts/preflight.py --selftest
+          python3 scripts/preflight.py
+          python3 scripts/linkcheck.py
+          python3 scripts/number-audit.py
+
+      - name: LinkedIn hook checker
+        run: python3 ~/.tools/hook-check/hook_check.py ~/.atlas/fixtures/post-sample.txt --no-log
+
+      - name: Build the starter and check the published page
+        run: |
+          cd ~/.atlas/site-starter
+          npm install --no-audit --no-fund
+          npm run lint
+          npm run build
+          python3 scripts/published_check.py read-the-paper-first --local

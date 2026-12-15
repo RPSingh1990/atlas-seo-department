@@ -1,0 +1,31 @@
+# Local values and secrets. config/atlas.example.env is the committed template.
+config/atlas.env
+config/secrets.env
+.env
+*.key
+*.pem
+indexnow-key.txt
+cookies*.txt
+token.json
+client_secret.json
+
+# Private material that must never enter this repository
+pr/
+research/
+results/
+drafts/
+outbound/
+tools/hook-check/log.jsonl
+
+# Build output and caches
+node_modules/
+out/
+.next/
+__pycache__/
+*.pyc
+next-env.d.ts
+tsconfig.tsbuildinfo
+.DS_Store
+
+# Local tool state
+.mimosa/

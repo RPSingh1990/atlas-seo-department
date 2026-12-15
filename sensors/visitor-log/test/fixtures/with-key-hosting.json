@@ -1,0 +1,71 @@
+{
+  "rir": "ARIN",
+  "is_bogon": false,
+  "is_mobile": false,
+  "is_satellite": false,
+  "is_anycast": true,
+  "is_crawler": false,
+  "is_datacenter": true,
+  "is_tor": false,
+  "is_proxy": false,
+  "is_vpn": false,
+  "is_abuser": false,
+  "datacenter": {
+    "datacenter": "Example Cloud",
+    "network": "192.0.2.10/22",
+    "name": "ExampleFrontDoor.FirstParty",
+    "region": "",
+    "regionId": 0,
+    "platform": "ExampleCloud",
+    "systemService": "ExampleFrontDoor"
+  },
+  "company": {
+    "name": "Example Hosting Inc",
+    "abuser_score": "0 (Very Low)",
+    "domain": "example-hosting.test",
+    "type": "hosting",
+    "network": "192.0.2.11 - 192.0.2.12",
+    "netname": "EXAMPLENET-XX"
+  },
+  "abuse": {
+    "name": "Abuse Contact",
+    "address": "1 Example Street, Example City, XX 00000",
+    "email": "abuse@example.com",
+    "phone": "+00-000-000000"
+  },
+  "asn": {
+    "asn": 64514,
+    "abuser_score": "0 (Very Low)",
+    "route": "192.0.2.13/24",
+    "descr": "EXAMPLENET-AS - Example Hosting Inc, XX",
+    "country": "us",
+    "active": true,
+    "org": "Example Hosting Inc",
+    "domain": "example-hosting.test",
+    "abuse": "abuse@example.com",
+    "type": "hosting",
+    "created": "1997-03-31",
+    "updated": "2013-09-04",
+    "rir": "ARIN"
+  },
+  "location": {
+    "is_eu_member": false,
+    "calling_code": "000",
+    "currency_code": "XXX",
+    "continent": "XX",
+    "country": "Exampleland",
+    "country_code": "XX",
+    "state": "Example State",
+    "city": "Example City",
+    "latitude": 0.0,
+    "longitude": 0.0,
+    "zip": "00000",
+    "timezone": "UTC",
+    "local_time": "2026-01-01T00:00:00+00:00",
+    "local_time_unix": 1795951974,
+    "is_dst": false,
+    "utcoffset": "-08:00",
+    "accuracy": "VERY_LOW"
+  },
+  "elapsed_ms": 0.19
+}

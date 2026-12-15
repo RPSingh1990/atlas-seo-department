@@ -1,0 +1,56 @@
+{
+  "schema": "alfred-to-atlas/viewers@1",
+  "generated_at": "2026-01-15T10:05:00+00:00",
+  "window": { "from": "2026-01-14T10:05:00+00:00", "to": "2026-01-15T10:05:00+00:00" },
+  "stats": { "viewers_total": 3, "enriched": 3, "anonymous": 0, "failed": 0 },
+  "counts": {
+    "seniority": { "cxo": 1, "vp-director": 1, "manager-lead": 0, "builder": 0, "recruiter": 0, "student": 0, "unknown": 1 },
+    "buyer_fit": { "buyer": 1, "peer": 1, "seller": 0, "unknown": 1 },
+    "company_type": { "enterprise": 1, "gcc": 0, "consulting": 1, "startup": 0, "vendor": 0, "education": 0, "other": 1 }
+  },
+  "viewers": [
+    {
+      "vanity": "example-viewer-one",
+      "name": "Example Viewer One",
+      "headline": "Chief Information Officer (fictional example)",
+      "company": "Example Enterprise",
+      "seniority": "cxo",
+      "buyer_fit": "buyer",
+      "company_type": "enterprise",
+      "connection_degree": "2nd",
+      "location": "Example City",
+      "about_excerpt": "",
+      "evidence": "headline names the CIO role at an enterprise",
+      "confidence": "high"
+    },
+    {
+      "vanity": "example-viewer-two",
+      "name": "Example Viewer Two",
+      "headline": "Director of Data Platform (fictional example)",
+      "company": "Example Consulting",
+      "seniority": "vp-director",
+      "buyer_fit": "peer",
+      "company_type": "consulting",
+      "connection_degree": "1st",
+      "location": "Example Town",
+      "about_excerpt": "",
+      "evidence": "director level, services firm",
+      "confidence": "medium"
+    },
+    {
+      "vanity": "example-viewer-three",
+      "name": "Example Viewer Three",
+      "headline": "",
+      "company": "",
+      "seniority": "unknown",
+      "buyer_fit": "unknown",
+      "company_type": "other",
+      "connection_degree": "3rd",
+      "location": "",
+      "about_excerpt": "",
+      "evidence": "no public headline",
+      "confidence": "low"
+    }
+  ],
+  "errors": []
+}

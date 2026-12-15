@@ -1,0 +1,47 @@
+{
+  "rir": "KRNIC",
+  "is_bogon": false,
+  "is_mobile": false,
+  "is_satellite": false,
+  "is_anycast": false,
+  "is_crawler": false,
+  "is_datacenter": false,
+  "is_tor": false,
+  "is_proxy": false,
+  "is_vpn": false,
+  "is_abuser": false,
+  "company": {
+    "name": "Example Business Corp",
+    "abuser_score": "0 (Very Low)",
+    "domain": "example-business.test",
+    "type": "business",
+    "network": "192.0.2.10 - 192.0.2.11",
+    "netname": "EXAMPLENET-XX"
+  },
+  "abuse": {
+    "name": "Abuse Contact",
+    "address": "1 Example Street, Example City, XX 00000",
+    "email": "abuse@example.com",
+    "phone": "+00-000-000000"
+  },
+  "location": {
+    "is_eu_member": false,
+    "calling_code": "000",
+    "currency_code": "XXX",
+    "continent": "XX",
+    "country": "Exampleland",
+    "country_code": "XX",
+    "state": "Example State",
+    "city": "Example City",
+    "latitude": 0.0,
+    "longitude": 0.0,
+    "zip": "00000",
+    "timezone": "UTC",
+    "local_time": "2026-01-01T00:00:00+00:00",
+    "local_time_unix": 1795951974,
+    "is_dst": false,
+    "utcoffset": "+09:00",
+    "accuracy": "LOW"
+  },
+  "elapsed_ms": 0.07
+}

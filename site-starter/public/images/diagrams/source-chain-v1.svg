@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 300" width="1030" height="300" role="img" aria-labelledby="chain-title chain-desc">
+  <title id="chain-title">Every link in the chain drops a qualifier</title>
+  <desc id="chain-desc">Four boxes in a row: the paper, a summary, a post, your post. Each arrow between them carries fewer qualifiers than the one before it.</desc>
+  <rect width="1030" height="300" fill="#f6f3ec"/>
+  <g font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+    <g fill="#ffffff" stroke="#2d2a26" stroke-width="2">
+      <rect x="40" y="90" width="190" height="110" rx="10"/>
+      <rect x="300" y="90" width="190" height="110" rx="10"/>
+      <rect x="560" y="90" width="190" height="110" rx="10"/>
+      <rect x="820" y="90" width="190" height="110" rx="10"/>
+    </g>
+    <g fill="#2d2a26" font-size="20" font-weight="600">
+      <text x="135" y="138">The paper</text>
+      <text x="395" y="138">A summary</text>
+      <text x="655" y="138">A post</text>
+      <text x="915" y="138">Your post</text>
+    </g>
+    <g fill="#6b6259" font-size="14">
+      <text x="135" y="166">limits, conditions</text>
+      <text x="395" y="166">the headline number</text>
+      <text x="655" y="166">the number, repeated</text>
+      <text x="915" y="166">what is left</text>
+    </g>
+    <g fill="none" stroke="#6d2f2d" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 8">
+      <line x1="238" y1="145" x2="292" y2="145">
+        <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/>
+      </line>
+      <line x1="498" y1="145" x2="552" y2="145">
+        <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/>
+      </line>
+      <line x1="758" y1="145" x2="812" y2="145">
+        <animate attributeName="stroke-dashoffset" from="32" to="0" dur="1.2s" repeatCount="indefinite"/>
+      </line>
+    </g>
+    <g fill="#6d2f2d" font-size="14">
+      <text x="265" y="70">limits dropped</text>
+      <text x="525" y="70">denominator dropped</text>
+      <text x="785" y="70">condition dropped</text>
+      <animate attributeName="opacity" values="1;0.45;1" dur="2.4s" repeatCount="indefinite"/>
+    </g>
+    <text x="515" y="245" fill="#6b6259" font-size="16">Each hop is a choice about what to leave out. Read the first box.</text>
+  </g>
+</svg>

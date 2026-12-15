@@ -1,0 +1,12 @@
+{
+  "is_bogon": false,
+  "company": "Example Carrier Limited",
+  "asn": "AS64512 Example Carrier Limited",
+  "city": "Example City",
+  "region": "Example State",
+  "country": "Exampleland",
+  "lat": 0.0,
+  "lon": 0.0,
+  "timezone": "UTC",
+  "docs": "https://ipapi.is/free-tier.html?ref=api"
+}

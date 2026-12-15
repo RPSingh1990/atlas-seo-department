@@ -1,0 +1,20 @@
+The input is 30 seconds of brain scan. Behind it: 4 people and 262.5 hours in a scanner.
+
+It is called Brain Perception Decoder. Meta's research lab announced it on 10 December.
+
+It reads up to 30 seconds of brain scan taken while someone watches a film.
+It predicts picture, sound and dialogue at each moment.
+It renders a 30 second clip, a soundtrack and a transcript.
+The result carries the gist of the scene, not the pixels or the exact words.
+
+In one example it shows two men reading a letter and a room going dark, but not who the characters are.
+
+I read Meta's manuscript, including its ethics section.
+
+The catch: it works for four people who each spent about 65 hours in a scanner. On films the model had never seen, every method scored lower. A decoder built for one person fits another poorly.
+
+The base model is shared. The hours in the scanner are not.
+
+Which dataset in your company can nobody else download?
+
+What the paper says, with the 16 of 17 result explained, in the first comment.

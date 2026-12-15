@@ -1,0 +1,24 @@
+{
+  "schema": "atlas-to-alfred/content@1",
+  "generated_at": "2026-01-15T11:00:00+00:00",
+  "items": [
+    {
+      "type": "essay",
+      "title": "Read the paper before you write the post",
+      "url": "https://your-domain.example/writing/read-the-paper-first",
+      "published_at": "2026-01-15T11:00:00+00:00",
+      "topic_family": "source-checking",
+      "buyer_question": "the build-versus-buy decision this answers, in one line",
+      "li_post_status": "drafted"
+    },
+    {
+      "type": "linkedin_post",
+      "title": "Shape A kit for the source-checking essay",
+      "url": "",
+      "published_at": "",
+      "topic_family": "source-checking",
+      "buyer_question": "same decision, one line",
+      "li_post_status": "delivered_to_owner"
+    }
+  ]
+}
