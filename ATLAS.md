@@ -497,7 +497,7 @@ A second opinion came from the harness's own security scanner: its personal-data
 ## 15. Honest limits
 
 - **The security gate did not certify this repository.** The first two commit attempts were stopped by one high finding, the printed heading described in section 13. After the rewording, a full scan of the repository reported zero findings over the code files, and a sealed scan recorded the same. The commits then went through while the gate reported an incomplete run of its own (it could not load part of its library), which it says must not be read as a pass. Reviewed by two scanners, not certified by either: treat the security question as open.
-- `install-tools.sh` was not executed on the reference Mac: a local security hook refused to run it there. Its three tool clones were run by hand at the pinned commits and the hook checker passed against them; the skill-copying half is proven by the GitHub workflow, not by hand.
+- `install-tools.sh` was not executed on the reference Mac: a local security hook refused to run it there. It is proven anyway: the repository's workflow ran it to the last step on a clean GitHub machine (Ubuntu) on 15 December 2026, and the whole ten-step proof came back green.
 - The governor prompt is a rewrite from the metrics file, not the reference machine's text.
 - Only macOS was used for the clean-folder test. Linux is covered by the workflow. Windows is untested.
 - The borrowed skills keep their own licences and were not audited line by line; the playbook limits what they may do here.
