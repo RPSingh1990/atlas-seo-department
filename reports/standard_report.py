@@ -87,14 +87,16 @@ def measure(env, days, shift=0):
     # reading, a leave record, a click). A page view on its own is what
     # link-preview robots, scanner probes and instant closes leave behind.
     follow = f"distinct_id IN (SELECT distinct_id FROM events WHERE {w} AND event != '$pageview')"
-    r = q(env, f"SELECT count(), countIf({follow}), countDistinct(distinct_id) FROM events WHERE {view}")
+    r = q(env, f"SELECT count(), countIf({follow}), uniqExact(distinct_id) FROM events WHERE {view}")
     m["views"], m["loads"], m["visitors"] = r[0] if r else (None, None, None)
     low, high = days * (shift + 1), days * shift
     first = f"first_seen >= now() - interval {low} day"
     if high:
         first += f" AND first_seen < now() - interval {high} day"
+    # first-time visitors are counted among the same identities as "visitors"
     r = q(env, f"SELECT countIf({first}), count() FROM (SELECT distinct_id, min(timestamp) AS first_seen "
-               f"FROM events WHERE {VIEW} GROUP BY distinct_id)")
+               f"FROM events WHERE {VIEW} AND distinct_id IN (SELECT distinct_id FROM events WHERE {view}) "
+               f"GROUP BY distinct_id)")
     m["new_visitors"], m["known_visitors"] = (r[0][0], r[0][1]) if r else (None, None)
     r = q(env, f"SELECT multiIf({SRC} = '' OR {SRC} = '$direct', 'direct', {SRC} LIKE '%linkedin%', 'LinkedIn', "
                f"{SRC} LIKE '%google%', 'Google', {SRC} LIKE '%bing%', 'Bing', "
@@ -120,7 +122,7 @@ def measure(env, days, shift=0):
                f"FROM events WHERE {leave} AND properties.$prev_pageview_max_scroll_percentage IS NOT NULL "
                "AND properties.$prev_pageview_pathname LIKE '/writing/%'")
     m["essay_scroll_med"], m["essay_reach75"], m["essay_leaves"] = r[0] if r else (None, None, None)
-    r = q(env, f"SELECT coalesce(properties.$device_type, 'not recorded') AS device, count(), countDistinct(distinct_id) "
+    r = q(env, f"SELECT coalesce(properties.$device_type, 'not recorded') AS device, count(), uniqExact(distinct_id) "
                f"FROM events WHERE {view} GROUP BY 1")
     m["devices"] = {row[0]: (row[1], row[2]) for row in r} if r else {}
     r = q(env, f"SELECT count() FROM events WHERE event = 'site_link_clicked' "
@@ -129,7 +131,7 @@ def measure(env, days, shift=0):
     r = q(env, f"SELECT event, count() FROM events WHERE event IN ('$rageclick', '$dead_click') AND {w} GROUP BY 1")
     m["frustration"] = {row[0].lstrip("$").replace("_", " "): row[1] for row in r} if r else {}
     pages = {}
-    r = q(env, f"SELECT {PAGE} AS path, count(), countIf({follow}), countDistinct(distinct_id) "
+    r = q(env, f"SELECT {PAGE} AS path, count(), countIf({follow}), uniqExact(distinct_id) "
                f"FROM events WHERE {view} GROUP BY 1")
     for path, views, loads, readers in r or []:
         pages[path] = {"path": path, "views": views, "loads": loads, "readers": readers}

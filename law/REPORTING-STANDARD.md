@@ -139,6 +139,8 @@ Then run the report for 7, 14 and 28 days. All three must finish without an erro
 
 Two things the source reports say that the standard report does not copy: `visitor_report.py` prints "the last 183 days", which is its retention window and not the log's age; `bridge_reader.py` prints the last seven viewer files, which can span more than seven calendar days.
 
+One known difference: the source reports count visitors with PostHog's `countDistinct`, which is an estimate and was one low on 46 identities on 2026-12-20. The standard report uses `uniqExact`, so its visitor and reader counts can be one or two above the source reports.
+
 ## 8. Known limits, stated once here and printed where they matter
 
 1. Reading depth exists only for page visits that sent a leave record: 32 percent of real page loads in the week to 2026-12-20, 21 percent in the month. The cause is open in QUEUE.
