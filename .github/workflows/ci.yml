@@ -57,7 +57,7 @@ jobs:
           python3 ~/tools/hook-check/hook_check.py ~/.atlas/fixtures/post-sample.txt --no-log | tail -1
           python3 ~/tools/hook-check/hook_check.py ~/.atlas/fixtures/post-bad-sample.txt --no-log | tail -1 | grep -q "FAIL"
 
-      - name: The standard report on a clean machine (no credentials, no bridge): unknown, never a crash
+      - name: "The standard report on a clean machine (no credentials, no bridge): unknown, never a crash"
         run: |
           cd ~/.atlas/site-starter
           python3 seo/standard_report.py --days 7 | grep -q "Part B. Atlas"
