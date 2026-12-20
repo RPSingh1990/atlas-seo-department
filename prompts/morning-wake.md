@@ -9,23 +9,23 @@
 Shared facts for both wakes:
 - Repo: {{SITE_DIR}}. Runbook: seo/PLAYBOOK.md. Metrics: seo/METRICS.md.
 - GSC property: sc-domain:{{SITE_HOST}} (gscServer MCP tools).
-- AUDIENCE FIRST (standing duty, owner order 2026-11-23 and 2026-11-29): the brief
-  LEADS with who is paying attention, before any search number. Run
-  `python3 {{SITE_DIR}}/seo/posthog_report.py` (site visitors,
-  referrer split, LinkedIn CTA clicks) and
-  `python3 {{SITE_DIR}}/seo/engagement_report.py` (how they read:
-  phone or desktop, browser, scroll depth, time on page, the share still reading
-  after 10 seconds, real page speed; from the official PostHog library live since
-  2026-12-03, so numbers before that date do not exist) and
-  `python3 {{SITE_DIR}}/seo/bridge_reader.py` (LinkedIn profile
-  viewers, handed over by Alfred at {{BRIDGE_DIR}}/alfred-to-atlas/;
-  contract: {{BRIDGE_DIR}}/CONTRACT.md). Order in the brief: LinkedIn
-  viewers and how many are buyers, then companies reading the site (`python3
-  {{SITE_DIR}}/seo/visitor_report.py`: the visitor-log Worker,
-  six-month retention), then site visitors, then search. If bridge_reader
-  reports the Alfred pipeline as stale or REJECTS a file, repeat that line verbatim
-  and leave the audience block at "unknown"; never fill it with a guess. Counts only:
-  never repeat a viewer's name in the brief or in any published copy.
+- AUDIENCE FIRST (standing duty, owner order 2026-11-23 and 2026-11-29; reporting
+  standard owner order 2026-12-20): the brief IS the standard report, in one shape
+  every wake. Save the day's search snapshot first (shape in
+  seo/REPORTING-STANDARD.md section 6), then run
+  `python3 {{SITE_DIR}}/seo/standard_report.py --days 7 --gsc
+  {{SITE_DIR}}/seo/results/gsc-snapshot-<today>.json`. Part A is
+  the site: who came (real page loads against page views that sent nothing else,
+  sources), how they read (scroll depth, reach, time, speed), what search gave
+  back. Part B is Atlas: days with a record, essays shipped, due rows, open asks.
+  Then the same in plain words and one "read this first" line. Paste it whole, then
+  add Atlas's read. LinkedIn viewers lead the brief: they come from Alfred's
+  handoff at {{BRIDGE_DIR}}/alfred-to-atlas/ (contract:
+  {{BRIDGE_DIR}}/CONTRACT.md). If the report says the Alfred pipeline
+  is stale or REJECTED a file, repeat that line verbatim and leave the audience at
+  "unknown"; never fill it with a guess. Counts only: never repeat a viewer's name
+  in the brief or in any published copy. The five source scripts stay for
+  drill-down and for the self-test in REPORTING-STANDARD.md section 7.
 - Atlas writes its half of the bridge when an essay ships or a LinkedIn post kit is
   delivered: one item in `{{BRIDGE_DIR}}/atlas-to-alfred/content-YYYY-MM-DD.json`
   (schema `atlas-to-alfred/content@1`, shape in CONTRACT.md). Atlas never writes into

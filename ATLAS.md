@@ -219,6 +219,7 @@ Every checker is deterministic and has a known-bad test.
 | `hook_check.py` | `{{TOOLS_DIR}}/hook-check/` | A first line over 210 characters, an introduction, cliches, a hook under 65 | two fixtures, one good (74) and one bad (30) |
 | `li_counts.py` | `{{TOOLS_DIR}}/hook-check/` | Nothing; reads reactions and comments on a post | live |
 | `verdict_scan.py`, `heartbeat_check.py`, `striking_distance.py`, `league_table.py` | `reports/` | Nothing; they find due verdicts, a missed heartbeat, striking-distance queries, the page table | run every wake |
+| `standard_report.py` | `reports/` | Nothing on a clean machine: with no credentials, no ledger and no bridge it prints unknown and finishes (the workflow proves it). With them it prints the whole report | run every wake; the brief IS this report. Law in `REPORTING-STANDARD.md` |
 | `secret-scan.py` | `tools/` | A commit that carries a key, token or cookie shape | runs as the pre-commit hook and in the workflow |
 
 The number allowlist is the heart of the system. On 9 October 2026 three separate self-critiques approved invented statistics. Since then a percent or multiplier can only appear if someone wrote down its source next to it. The allowlist in the packet still holds the reference site's sourced numbers: replace them with yours, each with its source.
@@ -270,6 +271,7 @@ Touch the LinkedIn account. Contact anyone. Mention any agent in public copy. Pu
 | PostHog | `posthog_report.py`, `engagement_report.py` (personal API key) | Visitors, referrers, phone or desktop, scroll depth, time on page, real page speed, frustration clicks |
 | The visitor log | A Cloudflare Worker with a D1 database (`sensors/visitor-log/`), read by `visitor_report.py` | Which companies read the site; addresses are hashed; rows are deleted after 183 days |
 | The bridge | `bridge_reader.py`, `bridge_writer.py` | LinkedIn viewers by seniority, buyer fit and company type (counts); what Atlas published |
+| The standard report | `standard_report.py`: the three sources above, the ledger, the site's own essay history and the day's search snapshot | Part A, the site: who came (real page loads against page views that sent nothing else), sources, how they read (scroll depth, reach, time, speed), what search gave back. Part B, Atlas: its own duties and the owner's open asks. Then the same in plain words and one read-this-first line |
 | Bing IndexNow | `indexnow.py` | A 202 within seconds of publishing |
 | LinkedIn public pages | `li_counts.py` | Reactions and comments on a post |
 | PageSpeed and Chrome | `psi_audit.py`, `tools/measure-page.mjs` | Lab speed scores; one simulated mobile load |

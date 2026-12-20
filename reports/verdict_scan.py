@@ -14,50 +14,63 @@ from pathlib import Path
 
 LEDGER = Path(__file__).resolve().parent / "LEDGER.md"
 MARKERS = re.compile(r"(VERDICT|SHIPPED|MOVED|BLOCKED-EXTERNAL|DROPPED|superseded-by|DONE)", re.I)
+BATCH_CLOSED_THROUGH = "2026-11-02"   # rows up to this date were batch-closed by the 2026-11-08 decomposition audit
 
 
 def _norm(s):
     return re.sub(r"[\s\-_]+", "", s.lower())
 
 
-def main():
-    today = date.today().isoformat()
-    lines = LEDGER.read_text().splitlines()
-    # collect later verdict-marked rows' normalized full text (for cross-row closure)
-    verdict_texts = []
-    for ln, raw in enumerate(lines, start=1):
+def ledger_rows():
+    """Every dated row of the 8-column schema: (line number, line, columns)."""
+    for ln, raw in enumerate(LEDGER.read_text().splitlines() if LEDGER.exists() else [], start=1):
         l = raw.replace("||", "|")
         if not l.startswith("|"):
             continue
         cols = [c.strip() for c in l.strip().strip("|").split("|")]
-        if len(cols) >= 8 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", cols[0]) and MARKERS.search(l):
-            verdict_texts.append(_norm(l))
+        if len(cols) >= 8 and re.fullmatch(r"\d{4}-\d{2}-\d{2}", cols[0]):
+            yield ln, l, cols
+
+
+def closed_idents():
+    """Normalised text of every row that carries a verdict marker."""
+    return [_norm(l) for _, l, _ in ledger_rows() if MARKERS.search(l)]
+
+
+def is_closed(ident, verdict_texts):
+    """A verdict-marked row whose text contains >=14 consecutive normalised
+    characters of this row's ident closes it (verdicts are written as their own rows)."""
+    ident_n = _norm(ident)
+    key = ident_n if len(ident_n) < 14 else ident_n[:14]
+    return bool(key) and any(key in vt for vt in verdict_texts)
+
+
+def due_rows(today=None):
+    """Rows past their check-date with no verdict: (line, date, kind, ident, check).
+
+    One rule, shared by the wake's scanner and the standard report.
+    """
+    today = today or date.today().isoformat()
+    verdict_texts = closed_idents()
     due = []
-    for ln, raw in enumerate(lines, start=1):
-        l = raw.replace("||", "|")
-        if not l.startswith("|"):
-            continue
-        cols = [c.strip() for c in l.strip().strip("|").split("|")]
-        if len(cols) < 8:
-            continue  # header/separator/short rows
+    for ln, l, cols in ledger_rows():
         row_date, kind, ident, check = cols[0], cols[1], cols[2], cols[6]
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", row_date):
-            continue
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", check):
             continue  # no parseable check column -> skip, not due
         if check > today:
             continue
         if MARKERS.search(l):
             continue
-        if row_date <= "2026-11-02":
+        if row_date <= BATCH_CLOSED_THROUGH:
             continue  # batch-closed by the 2026-11-08 decomposition audit (7 batched verdict rows cover all pre-Nov-2 rows)
-        # cross-row closure: a LATER verdict-marked row whose text contains >=14
-        # consecutive normalized chars of this row's ident closes it
-        ident_n = _norm(ident)
-        key = ident_n if len(ident_n) < 14 else ident_n[:14]
-        if key and any(key in vt for vt in verdict_texts):
+        if is_closed(ident, verdict_texts):
             continue
         due.append((ln, row_date, kind, ident, check))
+    return due
+
+
+def main():
+    due = due_rows()
 
     if not due:
         print("clean: no rows past check-date without a verdict marker")

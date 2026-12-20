@@ -57,6 +57,15 @@ jobs:
           python3 ~/tools/hook-check/hook_check.py ~/.atlas/fixtures/post-sample.txt --no-log | tail -1
           python3 ~/tools/hook-check/hook_check.py ~/.atlas/fixtures/post-bad-sample.txt --no-log | tail -1 | grep -q "FAIL"
 
+      - name: The standard report on a clean machine (no credentials, no bridge): unknown, never a crash
+        run: |
+          cd ~/.atlas/site-starter
+          python3 seo/standard_report.py --days 7 | grep -q "Part B. Atlas"
+          python3 seo/standard_report.py --days 7 | grep -q "unknown"
+          python3 seo/standard_report.py --days 28 > /dev/null
+          python3 seo/standard_report.py --days 14 > /dev/null
+          python3 seo/verdict_scan.py; echo "verdict scanner exit $?"
+
       - name: Build the starter and check the published page
         run: |
           cd ~/.atlas/site-starter
